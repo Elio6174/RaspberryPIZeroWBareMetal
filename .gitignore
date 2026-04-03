@@ -1,0 +1,5 @@
+ejecucion.sh
+kernel.img
+main.o
+kernel.elf
+boot.o
