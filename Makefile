@@ -6,9 +6,11 @@ SRC = src/boot.s
 OBJ = build/boot.o
 ELF = build/kernel.elf
 IMG = build/kernel.img
+LDK = build/linker.ld
 
 #arm-none-eabi-as -o kernel.o kernel.s
 #arm-none-eabi-ld -Ttext=0x8000 -o kernel.elf kernel.o
+#arm-none-eabi-ld -T build/linker.ld -o build/kernel.elf build/kernel.o
 #arm-none-eabi-objcopy kernel.elf -O binary kernel.img
 
 all: $(IMG)
@@ -18,7 +20,7 @@ $(IMG): $(ELF)
 	cp $(IMG) bootfiles/
 
 $(ELF): $(OBJ)
-	$(LD) -Ttext=0x8000 -o $(ELF) $(OBJ)
+	$(LD) -T $(LDK) -o $(ELF) $(OBJ)
 
 $(OBJ): $(SRC)
 	$(AS) -o $(OBJ) $(SRC)
