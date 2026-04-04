@@ -3,7 +3,7 @@ LD = arm-none-eabi-ld
 OBJCOPY = arm-none-eabi-objcopy
 
 SRC = src/boot.s
-OBJ = build/kernel.o
+OBJ = build/boot.o
 ELF = build/kernel.elf
 IMG = build/kernel.img
 
