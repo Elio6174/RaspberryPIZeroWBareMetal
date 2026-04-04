@@ -12,10 +12,10 @@ _start:
     str r1, [r0, #4]
 
     //Configuracion del pin 47
-    ldr r2, [r0, #10]
+    ldr r2, [r0, #0x10]
     bic r2, r2, #(7 << 21)
     orr r2, r2, #(1 << 21)
-    str r2, [r0, #10]
+    str r2, [r0, #0x10]
 
     mov r1, #(1 << 18)
     str r1, [r0, #0x1C]
