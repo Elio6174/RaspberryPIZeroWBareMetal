@@ -23,7 +23,7 @@ $(ELF): $(OBJ)
 	$(LD) -T $(LDK) -o $(ELF) $(OBJ)
 
 $(OBJ): $(SRC)
-	$(AS) -o $(OBJ) $(SRC)
+	$(AS) -g -o $(OBJ) $(SRC)
 
 
 clean:

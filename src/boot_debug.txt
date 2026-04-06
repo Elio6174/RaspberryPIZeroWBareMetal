@@ -1,0 +1,49 @@
+
+build/boot.o:     file format elf32-littlearm
+
+
+Disassembly of section .text:
+
+00000000 <_start>:
+   0:	e3a0d902 	mov	r13, #32768	@ 0x8000
+   4:	e59f0034 	ldr	r0, [pc, #52]	@ 40 <onLed+0x8>
+   8:	e5901004 	ldr	r1, [r0, #4]
+   c:	e3c1167e 	bic	r1, r1, #132120576	@ 0x7e00000
+  10:	e3811612 	orr	r1, r1, #18874368	@ 0x1200000
+  14:	e5801004 	str	r1, [r0, #4]
+
+00000018 <loop>:
+  18:	e3a01701 	mov	r1, #262144	@ 0x40000
+  1c:	eb000005 	bl	38 <onLed>
+  20:	e3a01802 	mov	r1, #131072	@ 0x20000
+  24:	eb000003 	bl	38 <onLed>
+  28:	eafffffa 	b	18 <loop>
+
+0000002c <offLed>:
+  2c:	e59f000c 	ldr	r0, [pc, #12]	@ 40 <onLed+0x8>
+  30:	e5801028 	str	r1, [r0, #40]	@ 0x28
+  34:	e12fff1e 	bx	r14
+
+00000038 <onLed>:
+  38:	e580101c 	str	r1, [r0, #28]
+  3c:	e12fff1e 	bx	r14
+  40:	20200000 	eorcs	r0, r0, r0
+
+Disassembly of section .data::
+
+00000000 <GPIO17>:
+   0:	00000012 	andeq	r0, r0, r2, lsl r0
+
+00000004 <adr_GPIO17>:
+   4:	00000000 	andeq	r0, r0, r0
+
+Disassembly of section .ARM.attributes:
+
+00000000 <.ARM.attributes>:
+   0:	00001541 	andeq	r1, r0, r1, asr #10
+   4:	61656100 	cmnvs	r5, r0, lsl #2
+   8:	01006962 	tsteq	r0, r2, ror #18
+   c:	0000000b 	andeq	r0, r0, r11
+  10:	01080206 	tsteq	r8, r6, lsl #4
+  14:	Address 0x14 is out of bounds.
+
